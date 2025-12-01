@@ -1,15 +1,14 @@
-/* Konfigurasi Variabel Warna & Properti (Tema Van's Aquatic) */
 :root {
     --primary-font: 'Poppins', sans-serif;
-    --color-light-blue: #ADD8E6; /* Light Blue, seperti air */
-    --color-medium-blue: #87CEEB; /* Sky Blue */
-    --color-dark-blue: #4682B4; /* Steel Blue */
-    --color-light-green: #90EE90; /* Light Green */
-    --color-medium-green: #3CB371; /* Medium Sea Green */
-    --color-accent-yellow: #FFD700; /* Gold */
+    --color-light-blue: #ADD8E6;
+    --color-medium-blue: #87CEEB;
+    --color-dark-blue: #4682B4;
+    --color-light-green: #90EE90;
+    --color-medium-green: #3CB371;
+    --color-accent-yellow: #FFD700;
     --color-text-dark: #34495e;
     --color-text-light: #ffffff;
-    --color-bg-body: #ecf0f1; /* Light gray background */
+    --color-bg-body: #ecf0f1;
     --color-card-bg: #ffffff;
     --color-shadow-light: rgba(0, 0, 0, 0.08);
     --color-shadow-medium: rgba(0, 0, 0, 0.15);
@@ -18,7 +17,7 @@
     --transition-medium: 0.3s ease;
 }
 
-/* Pengaturan Dasar Body */
+/* Body */
 body {
     font-family: var(--primary-font);
     background-color: var(--color-bg-body);
@@ -27,11 +26,10 @@ body {
     padding: 20px 0;
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Mengatur item ke atas agar header tidak terpotong */
-    min-height: 100vh;
     text-align: center;
 }
 
+/* Container */
 .container {
     width: 90%;
     max-width: 1200px;
@@ -39,27 +37,50 @@ body {
     padding: 20px;
 }
 
-/* Dekorasi di atas judul */
-.header-decoration {
+/* Header */
+.header-top-container {
     margin-bottom: 20px;
-    color: var(--color-accent-yellow); /* Warna emas untuk dekorasi */
-}
-
-.header-decoration svg {
-    width: 60px;
-    height: 60px;
-    filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.2)); /* Sedikit bayangan pada ikon */
 }
 
 .page-title {
     font-size: 2.8em;
     color: var(--color-dark-blue);
-    margin-top: 0;
-    margin-bottom: 40px;
+    margin: 0;
     text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
 }
 
-/* Grid untuk Kartu Kontak */
+.header-decoration {
+    margin: 10px 0 30px;
+    color: var(--color-accent-yellow);
+}
+
+.header-decoration svg {
+    width: 60px;
+    height: 60px;
+}
+
+/* Tombol Riwayat Pesanan */
+.riwayat-container {
+    margin-bottom: 40px;
+}
+
+.btn-riwayat {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--color-dark-blue);
+    color: var(--color-text-light);
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-riwayat:hover {
+    background-color: #36678e;
+    transform: translateY(-3px);
+}
+
+/* Grid Kartu Kontak */
 .contact-cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -67,7 +88,7 @@ body {
     margin-bottom: 50px;
 }
 
-/* Gaya Dasar Kartu Info */
+/* Info Card */
 .info-card {
     background-color: var(--color-card-bg);
     border-radius: var(--border-radius-card);
@@ -94,78 +115,50 @@ body {
     align-items: center;
     border-radius: 50%;
     margin-bottom: 20px;
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .card-icon svg {
     width: 60%;
     height: 60%;
-    transition: color var(--transition-fast);
 }
 
-/* Warna Spesifik untuk Setiap Kartu */
-.address-card {
-    background-color: var(--color-light-blue); /* Warna biru muda untuk alamat */
-}
-.address-card .card-icon {
-    background-color: rgba(255, 255, 255, 0.4);
-}
-.address-card .card-icon svg {
-    color: var(--color-dark-blue);
-}
+/* Alamat */
+.address-card { background-color: var(--color-light-blue); }
+.address-card .card-icon { background-color: rgba(255,255,255,0.4); }
+.address-card .card-icon svg { color: var(--color-dark-blue); }
 .address-card h3 { color: var(--color-dark-blue); }
-.address-card p { color: var(--color-text-dark); }
-.address-card .map-text-link { color: var(--color-dark-blue); font-weight: 600; }
+.address-card .map-text-link { color: var(--color-dark-blue); font-weight: 600; text-decoration: none; }
 .address-card .map-text-link:hover { text-decoration: underline; }
 
-
-.whatsapp-card {
-    background-color: var(--color-light-green); /* Warna hijau muda untuk WhatsApp */
-}
-.whatsapp-card .card-icon {
-    background-color: rgba(255, 255, 255, 0.4);
-}
-.whatsapp-card .card-icon svg {
-    color: var(--color-medium-green);
-}
+/* WhatsApp */
+.whatsapp-card { background-color: var(--color-light-green); }
+.whatsapp-card .card-icon { background-color: rgba(255,255,255,0.4); }
+.whatsapp-card .card-icon svg { color: var(--color-medium-green); }
 .whatsapp-card h3 { color: var(--color-medium-green); }
 .whatsapp-card a {
     display: block;
     background-color: var(--color-medium-green);
     color: var(--color-text-light);
     padding: 8px 15px;
-    margin: 8px auto; /* Auto margin untuk tengah */
+    margin: 8px auto;
     border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
-    width: fit-content; /* Sesuaikan lebar dengan konten */
-    min-width: 180px; /* Lebar minimum untuk tombol */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    width: fit-content;
+    min-width: 180px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 .whatsapp-card a:hover {
-    background-color: #2e8b57; /* Sedikit lebih gelap */
+    background-color: #2e8b57;
     transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
 
-
-.phone-card {
-    background-color: var(--color-accent-yellow); /* Warna kuning untuk Telepon */
-}
-.phone-card .card-icon {
-    background-color: rgba(255, 255, 255, 0.4);
-}
-.phone-card .card-icon svg {
-    color: var(--color-dark-blue);
-}
+/* Telepon */
+.phone-card { background-color: var(--color-accent-yellow); }
+.phone-card .card-icon { background-color: rgba(255,255,255,0.4); }
+.phone-card .card-icon svg { color: var(--color-dark-blue); }
 .phone-card h3 { color: var(--color-dark-blue); }
-.phone-card p {
-    font-size: 1.5em; /* Ukuran lebih besar untuk nomor telepon */
-    font-weight: 700;
-    color: var(--color-dark-blue);
-    margin: 10px 0;
-}
+.phone-card p { font-size: 1.5em; font-weight: 700; margin: 10px 0; color: var(--color-dark-blue); }
 .phone-card .phone-text-link {
     display: inline-block;
     background-color: var(--color-dark-blue);
@@ -175,30 +168,13 @@ body {
     text-decoration: none;
     font-weight: 600;
     margin-top: 15px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 .phone-card .phone-text-link:hover {
     background-color: #36678e;
     transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
 
-
-/* Styling Umum untuk Konten Kartu */
-.info-card h3 {
-    font-size: 1.5em;
-    margin-top: 0;
-    margin-bottom: 10px;
-}
-
-.info-card p {
-    font-size: 1em;
-    line-height: 1.5;
-    margin: 5px 0;
-}
-
-/* Bagian Peta */
+/* Peta */
 .map-section {
     background-color: var(--color-card-bg);
     border-radius: var(--border-radius-card);
@@ -207,91 +183,16 @@ body {
     margin-top: 40px;
 }
 
-.map-section h2 {
-    font-size: 2em;
-    color: var(--color-dark-blue);
-    margin-bottom: 25px;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-}
-
-.map-container {
-    position: relative;
-    width: 100%;
-    padding-bottom: 56.25%; /* Rasio aspek 16:9 */
-    height: 0;
-    overflow: hidden;
-    border-radius: var(--border-radius-card);
-    box-shadow: 0 5px 15px var(--color-shadow-light);
-}
-
-.map-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
+.map-section h2 { font-size: 2em; color: var(--color-dark-blue); margin-bottom: 25px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+.map-container { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--border-radius-card); }
+.map-container iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:0; }
 
 /* Responsiveness */
-@media (max-width: 768px) {
-    .container {
-        width: 95%;
-        padding: 15px;
-    }
-    .page-title {
-        font-size: 2.2em;
-        margin-bottom: 30px;
-    }
-    .contact-cards-grid {
-        gap: 20px;
-    }
-    .info-card {
-        padding: 25px 15px;
-    }
-    .info-card h3 {
-        font-size: 1.3em;
-    }
-    .info-card p, .info-card a {
-        font-size: 0.95em;
-    }
-    .map-section {
-        padding: 20px;
-    }
-    .map-section h2 {
-        font-size: 1.8em;
-    }
+@media (max-width:768px) {
+    .page-title { font-size: 2.2em; margin-bottom: 20px; }
+    .contact-cards-grid { gap: 20px; }
 }
-
-@media (max-width: 480px) {
-    body {
-        padding: 10px 0;
-    }
-    .page-title {
-        font-size: 1.8em;
-        margin-bottom: 25px;
-    }
-    .header-decoration svg {
-        width: 50px;
-        height: 50px;
-    }
-    .info-card {
-        padding: 20px 10px;
-    }
-    .info-card h3 {
-        font-size: 1.2em;
-    }
-    .info-card p, .info-card a {
-        font-size: 0.9em;
-    }
-    .whatsapp-card a, .phone-card .phone-text-link {
-        min-width: unset; /* Hapus min-width agar lebih responsif */
-        width: 90%; /* Lebar hampir penuh */
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .map-section h2 {
-        font-size: 1.5em;
-    }
+@media (max-width:480px) {
+    .page-title { font-size: 1.8em; margin-bottom: 15px; }
+    .btn-riwayat { width: 90%; }
 }

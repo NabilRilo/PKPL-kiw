@@ -50,6 +50,17 @@ class TransaksiResource extends Resource
                     ->label('Total Harga')
                     ->required()
                     ->numeric(),
+
+                // ✅ Tambahkan status
+                Forms\Components\Select::make('status')
+                    ->label('Status Pesanan')
+                    ->options([
+                        'Proses' => 'Proses',
+                        'Diantarkan' => 'Diantarkan',
+                        'Selesai' => 'Selesai',
+                    ])
+                    ->default('Proses')
+                    ->required(),
             ]);
     }
 
@@ -78,11 +89,21 @@ class TransaksiResource extends Resource
                     ->rounded()
                     ->toggleable()
                     ->url(fn ($record) => $record->bukti_pembayaran ? asset('storage/' . $record->bukti_pembayaran) : null)
-                    ->openUrlInNewTab(), // ✅ klik gambar buka di tab baru
+                    ->openUrlInNewTab(),
 
                 Tables\Columns\TextColumn::make('total_harga')
                     ->label('Total Harga')
                     ->money('idr', true),
+
+                // ✅ Kolom Status
+                Tables\Columns\BadgeColumn::make('status')
+                    ->label('Status')
+                    ->colors([
+                        'primary' => 'Proses',
+                        'warning' => 'Diantarkan',
+                        'success' => 'Selesai',
+                    ])
+                    ->sortable(),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Tanggal')

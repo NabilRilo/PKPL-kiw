@@ -45,17 +45,24 @@ class TambahprodukResource extends Resource
                     ->required()
                     ->unique(ignoreRecord: true),
 
+                // ✅ Sudah ditambahkan batas minimum dan maksimum karakter di sini
                 Forms\Components\Textarea::make('deskripsi')
                     ->label('Deskripsi Produk')
                     ->rows(3)
-                    ->nullable()
-                    ->columnSpanFull(),
+                    ->required()
+                    ->minLength(20)
+                    ->maxLength(300)
+                    ->columnSpanFull()
+                    ->helperText('Deskripsi minimal 20 dan maksimal 300 karakter'),
 
                 Forms\Components\TextInput::make('harga')
                     ->label('Harga Produk')
                     ->required()
                     ->numeric()
-                    ->prefix('Rp'),
+                    ->prefix('Rp')
+                    ->minValue(1000) 
+                    ->maxValue(100000000) 
+                    ->helperText('Harga harus antara Rp 1.000 dan Rp 100.000.000'),
 
                 Forms\Components\TextInput::make('stok')
                     ->label('Stok Produk')
@@ -72,7 +79,6 @@ class TambahprodukResource extends Resource
                     ->columnSpanFull()
                     ->helperText('Gambar utama yang akan ditampilkan pertama'),
 
-                // ✅ PERBAIKAN: Gallery Images dengan preview dan pengurutan yang lebih baik
                 Forms\Components\FileUpload::make('gallery_images')
                     ->label('Gallery Images (Maksimal 5 foto)')
                     ->image()

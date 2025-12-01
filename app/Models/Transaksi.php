@@ -18,5 +18,14 @@ class Transaksi extends Model
         'metode_pembayaran',
         'bukti_pembayaran',
         'total_harga',
+        'status', // ✅ tambahkan status
     ];
+
+    /**
+     * Relasi: 1 transaksi punya banyak item
+     */
+    public function items()
+    {
+        return $this->hasMany(TransaksiItem::class, 'transaksi_id');
+    }
 }
